@@ -7,6 +7,7 @@ Important functions to know about:
 ## mem_init
 
 ### Input parameters:
+- **hwnd**: A handle to the main window which is used for timer creation
 - **proc_name**: A pointer to the game's process name as a 0-terminated string.
 
 ### Used registers:
@@ -16,15 +17,22 @@ Important functions to know about:
 - none
 
 ### Description:
-`mem_init` simply calls the `mem_find_pid` function which fills the `pID` variable (game's process ID).
+`mem_init` sets up a timer which calls **mem_update** periodically.
 
 ### Example usage:
 
 ```
-pID          dd 0            ; process ID
+hwnd         dd 0            ; trainer's window HWND
 process_name db 'Doom.exe',0 ; process name
 
-stdcall mem_init, process_name
+stdcall mem_init, [hwnd], process_name
+
+; somewhere in the wnd_proc
+.if [msg] = WM_TIMER
+  .if [wparam] = KENGINE_MEM_TIMER_ID
+    ; handle the timer event. Typically here you should call **mem_update**
+  .endif
+.endif
 ```
 
 ## mem_write
@@ -53,4 +61,28 @@ my_data db '909090',0 ; data to write (3 NOP opcodes in this case)
 my_addr dd 0x60000000 ; address to write to
 
 stdcall mem_write, [pID], my_addr, my_data, 3
+```
+
+## mem_update
+
+### Input parameters:
+- **pid**: A pointer to the game's process id.
+- **proc_name**: A pointer to the game's process name as a 0-terminated string.
+
+### Used registers:
+- eax
+
+### Return value: 
+- none
+
+### Description:
+`mem_update` gets a new game's process id and then saves it into **pid** or sets **pid** to zero if the pid was not found.
+
+### Example usage:
+
+```
+pID          dd 0            ; process ID
+process_name db 'Doom.exe',0 ; process name
+
+stdcall mem_update, [pID], process_name
 ```
