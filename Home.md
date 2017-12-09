@@ -1,5 +1,6 @@
-Welcome to the kengine wiki!
+# Welcome to the kengine wiki!
 
-Important functions to know about:
+## Important functions to know about:
 
-[Memory related functions](https://github.com/remizovm/kengine/wiki/Memory-related-functions)
+[Memory related functions](/remizovm/kengine/wiki/Memory-related-functions)  
+[Trainer Options](/remizovm/kengine/wiki/Options)
